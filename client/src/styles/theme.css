@@ -1,14 +1,14 @@
 :root {
-  --bg: #0b0b0c; /* qara */
-  --panel: #111114; /* tünd panel */
-  --text: #f3f3f4; /* əsas yazı */
-  --muted: #b7b7bb; /* ikinci yazı */
-  --accent: #c2410c; /* tünd portağal (orange-700) */
-  --accent-2: #ff7a1a; /* hover üçün bir az canlı */
-  --border: rgba(255, 255, 255, 0.08);
-
-  --radius: 14px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --bg: #13212a; /* quru: səhifə fonu */
+  --sea: #0d3340; /* dəniz: hero xəritəsi */
+  --shore: #7fb3b8; /* sahil və su xətləri */
+  --raised: #1b2d37; /* fondan bir pillə açıq səth */
+  --text: #edf2f1; /* əsas yazı */
+  --muted: #a9bcc1; /* ikinci yazı */
+  --accent: #ff8540; /* portağal: yalnız əsas düymə, Bakı nöqtəsi və aktiv link */
+  --border: #2b404b;
 
   --container: 1200px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

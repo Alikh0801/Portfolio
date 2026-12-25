@@ -1,0 +1,150 @@
+.projects {
+  padding-top: clamp(72px, 10vw, 128px);
+}
+
+.projects__list {
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 12px 32px;
+  padding-block: 36px;
+  border-top: 1px solid var(--border);
+}
+
+.project__head {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 8px;
+}
+
+.project__title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.project__site {
+  color: var(--muted);
+  transition: color 160ms ease;
+}
+
+.project__site:hover {
+  color: var(--accent);
+}
+
+.project__body > p {
+  max-width: 66ch;
+}
+
+.project__stack {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.project__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 0 -4px;
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .project__toggle:hover {
+    color: var(--accent);
+  }
+}
+
+/* Açılanda şaquli xətt fırlanıb mənfi işarəsinə çevrilir */
+.project__toggleIcon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.project__toggleIcon::before,
+.project__toggleIcon::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: var(--accent);
+  transition: transform 320ms var(--ease);
+}
+
+.project__toggleIcon::after {
+  transform: rotate(90deg);
+}
+
+.project__toggle[aria-expanded="true"] .project__toggleIcon::after {
+  transform: rotate(180deg);
+}
+
+.project__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 420ms var(--ease),
+    opacity 260ms ease;
+}
+
+.project__panel--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.project__notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.project__notes::before {
+  content: "";
+  grid-column: 1 / -1;
+  height: 0;
+}
+
+.project__notes h4 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.project__notes p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 32px;
+  }
+
+  .project__title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .project__notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}

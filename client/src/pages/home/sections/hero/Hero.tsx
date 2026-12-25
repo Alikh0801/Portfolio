@@ -1,46 +1,34 @@
 import "./Hero.css";
-import { Header } from "../../../../components/layout/header";
+import { AbsheronChart } from "./AbsheronChart";
 
 export function Hero() {
   return (
-    <section className="hero" aria-label="Hero">
-      <div className="hero__bg" aria-hidden="true" />
-      <div className="hero__overlay" aria-hidden="true" />
-      <div className="hero__header">
-        <Header />
+    <section className="hero" aria-label="Introduction">
+      <div className="hero__map">
+        <AbsheronChart />
       </div>
-      <div className="hero__content">
-        <span className="hero__eyebrow">
-          <span className="hero__eyebrowDot" aria-hidden="true" />
-          Available for new projects
-        </span>
 
+      <div className="hero__content container">
         <h1 className="hero__title">
-          Modern, fast and clean <span className="hero__accent">portfolio</span>{" "}
-          experiences
+          I build web and mobile products, from the database to the interface
         </h1>
 
-        <p className="hero__subtitle">
-          Full‑stack web developer focused on performant interfaces, scalable
-          architecture, and clean, maintainable code.
+        <p className="hero__text">
+          Full-stack and mobile developer in Baku. Right now I’m building{" "}
+          <a className="link" href="https://flareaz.app/">
+            Flare
+          </a>
+          , a roadside assistance marketplace.
         </p>
 
         <div className="hero__actions">
           <a className="hero__primary" href="#contact">
             Let’s talk
           </a>
+          <a className="link" href="#projects">
+            See my projects
+          </a>
         </div>
-
-        <ul className="hero__meta" aria-label="Profile highlights">
-          <li>
-            <span className="hero__metaLabel">Stack</span>
-            <span className="hero__metaValue">React · Node.js · TS</span>
-          </li>
-          <li>
-            <span className="hero__metaLabel">Based in</span>
-            <span className="hero__metaValue">Baku, AZ</span>
-          </li>
-        </ul>
       </div>
     </section>
   );

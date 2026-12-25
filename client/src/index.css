@@ -1,43 +1,111 @@
 @import "./styles/theme.css";
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html,
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    Segoe UI,
-    Roboto,
-    Arial,
-    "Noto Sans",
-    "Liberation Sans",
-    sans-serif;
+  font-family: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-html,
-body {
-  scroll-behavior: smooth;
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html,
-  body {
-    scroll-behavior: auto;
-  }
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 a {
   color: inherit;
 }
 
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
 ::selection {
-  background: rgba(255, 122, 26, 0.28);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Bölmələrin öz yuxarı boşluğu var, ona görə link başlığa yaxın dayanır */
+section[id] {
+  scroll-margin-top: -48px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Altı xətli link: hover-də xətt soldan yenidən çəkilir */
+.link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px
+    no-repeat;
+  padding-bottom: 2px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .link:hover {
+    animation: redraw 420ms var(--ease);
+  }
+}
+
+@keyframes redraw {
+  from {
+    background-size: 0 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
