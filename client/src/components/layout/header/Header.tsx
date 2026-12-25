@@ -42,7 +42,7 @@ export function Header() {
     <header className={`siteHeader ${scrolled ? "siteHeader--scrolled" : ""}`}>
       <div className="siteHeader__inner container">
         <a className="siteHeader__brand" href="#top">
-          Ali Kheirkheberli
+          Ali Kheyirkhabarli
         </a>
         <nav className="siteHeader__nav" aria-label="Primary">
           {nav.map(({ label, id }) => (

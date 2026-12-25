@@ -67,7 +67,7 @@ export function Footer() {
       </section>
 
       <div className="footer__bottom container">
-        <span>© {year} Ali Kheirkheberli</span>
+        <span>© {year} Ali Kheyirkhabarli</span>
         <span>
           Coastline data ©{" "}
           <a

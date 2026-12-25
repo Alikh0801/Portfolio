@@ -34,7 +34,7 @@ export type AboutProfile = {
 export const aboutProfile: AboutProfile = {
   initials: "AK",
   avatarUrl: "/profile/ali.webp",
-  name: "Ali Kheirkheberli",
+  name: "Ali Kheyirkhabarli",
   role: "Full-stack & Mobile Developer",
   location: "Baku, Azerbaijan",
   experience: "4+ years",
@@ -96,7 +96,7 @@ export const skills: Skill[] = [
   { name: "Python", level: 60 },
   { name: "Node.js / Express", level: 85 },
   { name: "NestJS", level: 80 },
-  { name: "PostgreSQL", level: 70 },
+  { name: "PostgreSQL", level: 80 },
   { name: "TypeScript", level: 75 },
   { name: "MongoDB", level: 90 },
   { name: "Supabase", level: 80 },
